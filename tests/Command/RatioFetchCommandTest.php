@@ -14,6 +14,9 @@ use Tbbc\MoneyBundle\Pair\PairManagerInterface;
 
 final class RatioFetchCommandTest extends KernelTestCase
 {
+    /**
+     * @var MockObject&PairManagerInterface
+     */
     private MockObject $pairManager;
 
     protected function setUp(): void

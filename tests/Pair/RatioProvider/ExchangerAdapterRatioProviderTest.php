@@ -30,7 +30,7 @@ final class ExchangerAdapterRatioProviderTest extends AbstractRatioProvider
     public function testInvalidCurrencyCode(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('The currency code is an empty string');
+        $this->expectExceptionMessageIsOrContains('The currency code is an empty string');
 
         $ratiosSetup['EUR/123'] = $this->randomRatio(1, 3, 1);
         $service = new PhpArray($ratiosSetup);

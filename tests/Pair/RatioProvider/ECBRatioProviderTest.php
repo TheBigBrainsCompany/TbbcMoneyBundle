@@ -49,21 +49,21 @@ final class ECBRatioProviderTest extends TestCase
     public function testNotCorrectReferenceCode(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('The reference currency code for ECB provider must be EUR, got: "USD"');
+        $this->expectExceptionMessageIsOrContains('The reference currency code for ECB provider must be EUR, got: "USD"');
         $this->ratio->fetchRatio('USD', 'EUR');
     }
 
     public function testUnknownCurrency(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('The currency code is an empty string');
+        $this->expectExceptionMessageIsOrContains('The currency code is an empty string');
         $this->ratio->fetchRatio('EUR', '');
     }
 
     public function test404(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('The request to https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml failed with status code 404');
+        $this->expectExceptionMessageIsOrContains('The request to https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml failed with status code 404');
         $this->client->setResponseFactory([
             new MockResponse('', [
                 'http_code' => 404,
@@ -75,7 +75,7 @@ final class ECBRatioProviderTest extends TestCase
     public function testUnknownXML(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('Could not fetch XML from ECB');
+        $this->expectExceptionMessageIsOrContains('Could not fetch XML from ECB');
         $this->client->setResponseFactory([
             new MockResponse(''),
         ]);
@@ -85,7 +85,7 @@ final class ECBRatioProviderTest extends TestCase
     public function testCurrencyCodeNotExists(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('The currency code TTT does not exist in the ECB feed');
+        $this->expectExceptionMessageIsOrContains('The currency code TTT does not exist in the ECB feed');
         $this->client->setResponseFactory([
             new MockResponse(file_get_contents(__DIR__ . '/ecbxml/correct.xml')),
         ]);
@@ -95,7 +95,7 @@ final class ECBRatioProviderTest extends TestCase
     public function testFailedToParseXml(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('Failed to parse XML from ECB');
+        $this->expectExceptionMessageIsOrContains('Failed to parse XML from ECB');
         $this->client->setResponseFactory([
             new MockResponse(file_get_contents(__DIR__ . '/ecbxml/incorrect.txt')),
         ]);

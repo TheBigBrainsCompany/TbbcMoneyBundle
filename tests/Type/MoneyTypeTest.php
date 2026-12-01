@@ -18,6 +18,9 @@ final class MoneyTypeTest extends TestCase
 {
     private MoneyType $type;
 
+    /**
+     * @var MockObject&AbstractPlatform
+     */
     private MockObject $platform;
 
     protected function setUp(): void
