@@ -14,6 +14,9 @@ use Tbbc\MoneyBundle\Pair\PairManagerInterface;
 
 final class RatioSaveCommandTest extends TestCase
 {
+    /**
+     * @var MockObject&PairManagerInterface
+     */
     private MockObject $pairManager;
 
     protected function setUp(): void
