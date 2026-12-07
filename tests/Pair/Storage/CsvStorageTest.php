@@ -72,7 +72,7 @@ final class CsvStorageTest extends KernelTestCase
     public function testCsvFileFailure(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('error in ratioFileName ' . $this->fileName . ' on line 1, invalid argument count');
+        $this->expectExceptionMessageIsOrContains('error in ratioFileName ' . $this->fileName . ' on line 1, invalid argument count');
         file_put_contents($this->fileName, "1\nUSD;1.25\n");
         $this->storage->loadRatioList();
     }
@@ -80,7 +80,7 @@ final class CsvStorageTest extends KernelTestCase
     public function testUnknownValue(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('error in ratioFileName ' . $this->fileName . ' on line 1, ratio is not a float or is null');
+        $this->expectExceptionMessageIsOrContains('error in ratioFileName ' . $this->fileName . ' on line 1, ratio is not a float or is null');
         file_put_contents($this->fileName, "EUR;abc\nUSD;1.25\n");
         $this->storage->loadRatioList();
     }
@@ -88,7 +88,7 @@ final class CsvStorageTest extends KernelTestCase
     public function testNegativeNumber(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('error in ratioFileName ' . $this->fileName . ' on line 1, ratio has to be positive');
+        $this->expectExceptionMessageIsOrContains('error in ratioFileName ' . $this->fileName . ' on line 1, ratio has to be positive');
         file_put_contents($this->fileName, "EUR;-10\nUSD;1.25\n");
         $this->storage->loadRatioList();
     }
@@ -96,7 +96,7 @@ final class CsvStorageTest extends KernelTestCase
     public function testDoubleCurrency(): void
     {
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessage('error in ratioFileName ' . $this->fileName . ' on line 2, ratio already exists for currency EUR');
+        $this->expectExceptionMessageIsOrContains('error in ratioFileName ' . $this->fileName . ' on line 2, ratio already exists for currency EUR');
         file_put_contents($this->fileName, "EUR;1\nEUR;1.25\n");
         $this->storage->loadRatioList();
     }
