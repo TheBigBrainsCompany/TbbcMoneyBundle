@@ -13,6 +13,7 @@ use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
  * This is the class that loads and manages your bundle configuration.
  *
  * To learn more see {@link http://symfony.com/doc/current/cookbook/bundles/extension.html}
+ * @see \Tbbc\MoneyBundle\Tests\DependencyInjection\TbbcMoneyExtensionTest
  */
 class TbbcMoneyExtension extends Extension
 {
