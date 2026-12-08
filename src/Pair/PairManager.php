@@ -12,7 +12,7 @@ use Money\Currency;
 use Money\CurrencyPair;
 use Money\Exchange;
 use Money\Money;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Tbbc\MoneyBundle\MoneyException;
 use Tbbc\MoneyBundle\TbbcMoneyEvents;
 
