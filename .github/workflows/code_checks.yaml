@@ -139,8 +139,15 @@ jobs:
           composer cs-fix
 
       - uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c #v7
+        if: github.event_name == 'pull_request'
         with:
           commit_message: Apply CS/Rector changes
+
+      # master is protected, so pushes, the nightly run and manual runs can't commit the fixes back.
+      # Fail with the diff instead, so the log shows what Rector/ECS want rather than a rejected push.
+      - name: Fail if Rector/ECS changed files
+        if: github.event_name != 'pull_request'
+        run: git diff --exit-code
 
   phpstan:
     runs-on: ubuntu-latest

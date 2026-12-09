@@ -38,6 +38,10 @@ updates:
     directory: '/'
     schedule:
       interval: 'monthly'
+    # This is a bundle supporting several majors at once (e.g. "^6.4|^7.3|^8.0"). The default strategy
+    # replaces such a range on a major bump ("^10.5|^11.5|^12.1" became "^13.4.8" in #235, dropping PHP 8.2/8.3);
+    # widen appends the new major instead. Minor/patch updates stay lockfile-only either way.
+    versioning-strategy: 'widen'
     # Ignore releases younger than 7 days so a freshly published,
     # potentially compromised version is given time to be flagged and yanked before we bump.
     cooldown:
