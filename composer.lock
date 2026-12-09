@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "56110cb73f6b0c9575a90ec0c6b11a55",
+    "content-hash": "fa9274bfaa32a4641fc7ed0dd846e21c",
     "packages": [
         {
             "name": "moneyphp/money",

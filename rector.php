@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Rector\Config\RectorConfig;
 use Rector\Php53\Rector\Ternary\TernaryToElvisRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
+use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 
 //
 // https://github.com/rectorphp/rector
@@ -45,4 +46,7 @@ return RectorConfig::configure()
         ClassPropertyAssignToConstructorPromotionRector::class,
         // this is conflicting with our phpstan rules - either they should change or this needs to be skipped
         TernaryToElvisRector::class,
+        // the PHPUnit composer-based set renames expectExceptionMessage() to expectExceptionMessageIsOrContains(),
+        // which only exists in PHPUnit >= 13.2 (PHP >= 8.4). Skip while PHP 8.2/8.3 (PHPUnit 11/12) are supported.
+        RenameMethodRector::class,
     ]);

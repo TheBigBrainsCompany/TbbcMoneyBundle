@@ -116,7 +116,7 @@ final class PairManagerTest extends KernelTestCase
         $this->manager->saveRatio('CAD', 1e-200);
 
         $this->expectException(MoneyException::class);
-        $this->expectExceptionMessageIsOrContains('invalid ratio INF for currency pair CAD/USD');
+        $this->expectExceptionMessage('invalid ratio INF for currency pair CAD/USD');
         $this->manager->quote(new Currency('CAD'), new Currency('USD'));
     }
 
