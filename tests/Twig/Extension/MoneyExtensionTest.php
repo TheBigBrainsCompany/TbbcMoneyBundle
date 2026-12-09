@@ -25,6 +25,9 @@ final class MoneyExtensionTest extends TestCase
 
     private array $variables;
 
+    /**
+     * @var MockObject&PairManager
+     */
     private MockObject $pairManager;
 
     protected function setUp(): void
