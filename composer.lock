@@ -5531,16 +5531,16 @@
         },
         {
             "name": "php-http/message",
-            "version": "1.16.2",
+            "version": "1.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/message.git",
-                "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a"
+                "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/message/zipball/06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
-                "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
+                "url": "https://api.github.com/repos/php-http/message/zipball/580b25e3f0f5485960264d903a2b850e7808b2b2",
+                "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2",
                 "shasum": ""
             },
             "require": {
@@ -5557,7 +5557,7 @@
                 "guzzlehttp/psr7": "^1.0 || ^2.0",
                 "laminas/laminas-diactoros": "^2.0 || ^3.0",
                 "php-http/message-factory": "^1.0.2",
-                "phpspec/phpspec": "^5.1 || ^6.3 || ^7.1",
+                "phpunit/phpunit": "^8.5.40 || ^9.6.22 || ^10.5.45 || ^11.5.20 || ^12.4 || ^13.0",
                 "slim/slim": "^3.0"
             },
             "suggest": {
@@ -5594,9 +5594,10 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/message/issues",
-                "source": "https://github.com/php-http/message/tree/1.16.2"
+                "source": "https://github.com/php-http/message/tree/2.17.0"
             },
-            "time": "2024-10-02T11:34:13+00:00"
+            "time": "2026-12-28T11:27:10+00:00",
+            "published-time": "2026-12-28T11:30:39+00:00"
         },
         {
             "name": "php-http/promise",
