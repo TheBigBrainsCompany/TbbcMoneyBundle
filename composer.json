@@ -36,7 +36,7 @@
         }
     },
     "require-dev": {
-        "symplify/easy-coding-standard": "^13.0",
+        "symplify/easy-coding-standard": "^13.4.3",
         "rector/rector": "^2.0",
         "ext-sqlite3": "*",
         "symfony/browser-kit": "^6.4|^7.3|^8.0",
